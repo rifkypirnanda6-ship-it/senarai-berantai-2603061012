@@ -125,3 +125,26 @@ class SenaraiBerantai:
             simpul = simpul.berikutnya
             posisi += 1
         return -1
+
+    # ISI SENDIRI: metode sisip_akhir dan cari.
+    # Empat spasi di depan def.
+
+    def sisip_akhir(self, data):
+        baru = Simpul(data)
+        if self.kepala is None:
+            self.kepala = baru
+            return
+        simpul = self.kepala
+        while simpul.berikutnya is not None:
+            simpul = simpul.berikutnya
+        simpul.berikutnya = baru
+
+    def cari(self, data):
+        posisi = 0
+        simpul = self.kepala
+        while simpul is not None:
+            if simpul.data == data:
+                return posisi
+            simpul = simpul.berikutnya
+            posisi += 1
+        return -1
