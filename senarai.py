@@ -56,3 +56,21 @@ class SenaraiBerantai:
             simpul = simpul.berikutnya
             posisi += 1
         return -1
+
+    # ISI SENDIRI: metode hapus, mengembalikan True bila
+    # nilai ditemukan dan dihapus, False bila tidak.
+    # Empat spasi di depan def.
+
+    def hapus(self, data):
+        sebelumnya = None
+        simpul = self.kepala
+        while simpul is not None:
+            if simpul.data == data:
+                if sebelumnya is None:
+                    self.kepala = simpul.berikutnya
+                else:
+                    sebelumnya.berikutnya = simpul.berikutnya
+                return True
+            sebelumnya = simpul
+            simpul = simpul.berikutnya
+        return False
